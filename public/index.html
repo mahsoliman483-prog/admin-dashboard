@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الإدارة - Luxury Accessories</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-content">
+                <h1><i class="fas fa-crown"></i> لوحة تحكم Luxury Accessories</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" onclick="showAddModal()">
+                        <i class="fas fa-plus"></i> إضافة منتج جديد
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon watches">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="watches-count">0</h3>
+                        <p>ساعات</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon earbuds">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="earbuds-count">0</h3>
+                        <p>سماعات</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon accessories">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="accessories-count">0</h3>
+                        <p>أساور</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-count">0</h3>
+                        <p>إجمالي المنتجات</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Table -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2><i class="fas fa-list"></i> إدارة المنتجات</h2>
+                    <div class="table-actions">
+                        <input type="text" id="search-input" placeholder="البحث في المنتجات..." class="search-input">
+                        <select id="category-filter" class="filter-select">
+                            <option value="">جميع الفئات</option>
+                            <option value="ساعات">ساعات</option>
+                            <option value="سماعات">سماعات</option>
+                            <option value="أساور">أساور</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th>الصورة</th>
+                                <th>اسم المنتج</th>
+                                <th>الفئة</th>
+                                <th>السعر</th>
+                                <th>الألوان</th>
+                                <th>تاريخ الإضافة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-tbody">
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">إضافة منتج جديد</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="product-form" enctype="multipart/form-data">
+                <input type="hidden" id="product-id">
+                
+                <div class="form-group">
+                    <label for="product-name">اسم المنتج *</label>
+                    <input type="text" id="product-name" name="name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="product-category">الفئة *</label>
+                        <select id="product-category" name="category" required>
+                            <option value="">اختر الفئة</option>
+                            <option value="ساعات">ساعات</option>
+                            <option value="سماعات">سماعات</option>
+                            <option value="أساور">أساور</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">السعر (ج.م) *</label>
+                        <input type="number" id="product-price" name="price" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-description">الوصف</label>
+                    <textarea id="product-description" name="description" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-colors">الألوان (مفصولة بفواصل)</label>
+                    <input type="text" id="product-colors" name="colors" placeholder="أحمر, أزرق, أسود">
+                </div>
+
+                <div class="form-group">
+                    <label for="product-images">صور المنتج</label>
+                    <input type="file" id="product-images" name="images" multiple accept="image/*">
+                    <div id="existing-images" class="existing-images"></div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> حفظ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>جاري التحميل...</p>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
+
